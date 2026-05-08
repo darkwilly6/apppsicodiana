@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de Ideas — Marca Personal Psicóloga</title>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Poppins:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #D8A7B1;
+    --rosa-light: #f0d5db;
+    --rosa-pale: #faf0f2;
+    --salvia: #7D8F82;
+    --salvia-light: #b5c4ba;
+    --negro: #111111;
+    --blanco: #F7F4F2;
+    --blanco-puro: #ffffff;
+    --gris: #6b6b6b;
+    --gris-light: #e8e5e3;
+    --shadow: 0 4px 24px rgba(17,17,17,0.07);
+    --shadow-hover: 0 8px 32px rgba(17,17,17,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--blanco-puro);
+    border-bottom: 1px solid var(--gris-light);
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-title {
+    font-family: 'Parisienne', cursive;
+    font-size: 1.7rem;
+    color: var(--negro);
+    line-height: 1;
+  }
+  .header-sub {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--gris);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .header-saved-btn {
+    background: var(--rosa-pale);
+    border: 1.5px solid var(--rosa);
+    color: var(--negro);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-saved-btn:hover { background: var(--rosa); }
+
+  /* ── TABS PRINCIPALES ── */
+  .main-tabs {
+    background: var(--blanco-puro);
+    border-bottom: 1px solid var(--gris-light);
+    padding: 0 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .main-tabs::-webkit-scrollbar { display: none; }
+  .main-tab {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 14px 16px;
+    border: none;
+    background: transparent;
+    color: var(--gris);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s;
+  }
+  .main-tab.active {
+    color: var(--negro);
+    border-bottom-color: var(--rosa);
+  }
+  .main-tab:hover { color: var(--negro); }
+
+  /* ── CONTENEDOR GENERAL ── */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 16px 80px;
+  }
+
+  /* ── SECCIÓN ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── FILTROS ── */
+  .filter-group { margin-bottom: 18px; }
+  .filter-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 8px;
+  }
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .chip {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.73rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--gris-light);
+    background: var(--blanco-puro);
+    color: var(--gris);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip.active-rosa {
+    background: var(--rosa);
+    border-color: var(--rosa);
+    color: var(--negro);
+  }
+  .chip.active-salvia {
+    background: var(--salvia);
+    border-color: var(--salvia);
+    color: var(--blanco-puro);
+  }
+  .chip:hover { border-color: var(--rosa); }
+
+  /* ── IDEA CARD ── */
+  .ideas-list { display: flex; flex-direction: column; gap: 14px; }
+  .idea-card {
+    background: var(--blanco-puro);
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .idea-card:hover { box-shadow: var(--shadow-hover); }
+  .idea-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: 0.05em;
+  }
+  .tag-nicho { background: var(--rosa-pale); color: var(--rosa); border: 1px solid var(--rosa-light); }
+  .tag-salvia { background: #eef2ef; color: var(--salvia); border: 1px solid var(--salvia-light); }
+  .tag-tipo { background: #f0f0f0; color: var(--gris); border: 1px solid #ddd; }
+
+  .idea-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--negro);
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+  .idea-desc {
+    font-size: 0.82rem;
+    color: var(--gris);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .idea-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-ver {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--rosa);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn-ver:hover { color: var(--negro); }
+  .btn-guardar {
+    margin-left: auto;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gris);
+    background: none;
+    border: 1.5px solid var(--gris-light);
+    border-radius: 50px;
+    padding: 5px 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-guardar:hover { border-color: var(--rosa); color: var(--rosa); }
+  .btn-guardar.saved { background: var(--rosa); border-color: var(--rosa); color: var(--negro); }
+
+  /* ── ESTRUCTURA EXPANDIDA ── */
+  .estructura-box {
+    background: var(--blanco);
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 12px;
+    display: none;
+  }
+  .estructura-box.open { display: block; }
+  .estructura-titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--salvia);
+    margin-bottom: 10px;
+  }
+  .estructura-paso {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .paso-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--rosa);
+    color: var(--negro);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .paso-content { flex: 1; }
+  .paso-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--negro);
+    margin-bottom: 3px;
+  }
+  .paso-ejemplo {
+    font-size: 0.78rem;
+    color: var(--gris);
+    line-height: 1.5;
+    font-style: italic;
+    background: var(--rosa-pale);
+    border-left: 2px solid var(--rosa);
+    padding: 6px 10px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 4px;
+  }
+
+  /* ── BOTONES GENERAR ── */
+  .generar-area {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-generar {
+    flex: 1;
+    min-width: 140px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 13px 16px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .btn-generar-primary {
+    background: var(--negro);
+    color: var(--blanco);
+  }
+  .btn-generar-primary:hover { background: #333; transform: translateY(-1px); }
+  .btn-generar-ia {
+    background: var(--rosa);
+    color: var(--negro);
+    border: none;
+  }
+  .btn-generar-ia:hover { background: var(--rosa-light); transform: translateY(-1px); }
+
+  /* ── SPINNER ── */
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .spinner.dark { border-color: rgba(17,17,17,0.2); border-top-color: var(--negro); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── EXPANDIR IDEA ── */
+  .expandir-box {
+    background: var(--blanco-puro);
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .expandir-box label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--negro);
+    display: block;
+    margin-bottom: 8px;
+  }
+  textarea, input[type="text"] {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--negro);
+    background: var(--blanco);
+    border: 1.5px solid var(--gris-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    resize: vertical;
+    outline: none;
+    transition: border 0.2s;
+  }
+  textarea:focus, input[type="text"]:focus { border-color: var(--rosa); }
+  textarea { min-height: 90px; }
+
+  .result-box {
+    background: var(--blanco);
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-top: 14px;
+    font-size: 0.86rem;
+    line-height: 1.7;
+    color: var(--negro);
+    white-space: pre-wrap;
+    display: none;
+  }
+  .result-box.visible { display: block; }
+  .result-box strong { color: var(--rosa); }
+
+  /* ── CONFIG API ── */
+  .config-bar {
+    background: #fff8f9;
+    border: 1px solid var(--rosa-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .config-bar span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--negro);
+    white-space: nowrap;
+  }
+  .config-bar input {
+    flex: 1;
+    min-width: 200px;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--gris-light);
+    background: var(--blanco-puro);
+  }
+  .btn-save-key {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    background: var(--salvia);
+    color: var(--blanco-puro);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .key-status {
+    font-size: 0.7rem;
+    color: var(--salvia);
+    font-weight: 600;
+    display: none;
+  }
+
+  /* ── SAVED IDEAS ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17,17,17,0.55);
+    z-index: 200;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--blanco-puro);
+    border-radius: 20px 20px 0 0;
+    padding: 24px 20px 40px;
+    width: 100%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .modal-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .modal-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--gris);
+  }
+  .saved-empty {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--gris);
+    font-size: 0.85rem;
+  }
+  .saved-item {
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .saved-item-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .saved-item-meta {
+    font-size: 0.75rem;
+    color: var(--gris);
+  }
+  .btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    color: var(--gris);
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-remove:hover { color: #c0392b; }
+
+  /* ── ANALIZAR VIDEO ── */
+  .analizar-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-card {
+    background: var(--blanco-puro);
+    border: 1px solid var(--gris-light);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .step-card-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--salvia);
+    margin-bottom: 6px;
+  }
+  .step-card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  /* ── DECORATIVO HEADER SECCIÓN ── */
+  .section-header {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--gris-light);
+  }
+  .section-header-title {
+    font-family: 'Parisienne', cursive;
+    font-size: 1.6rem;
+    color: var(--negro);
+    line-height: 1.2;
+  }
+  .section-header-desc {
+    font-size: 0.82rem;
+    color: var(--gris);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── SELECT ── */
+  select {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--gris-light);
+    background: var(--blanco-puro);
+    color: var(--negro);
+    cursor: pointer;
+    outline: none;
+  }
+  select:focus { border-color: var(--rosa); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 50px;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 300;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--gris);
+  }
+  .empty-state-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .empty-state-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+  }
+
+  /* LOADING DOTS */
+  .loading-dots::after {
+    content: '';
+    animation: dots 1.2s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0%  { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Studio de Contenido</div>
+      <div class="header-sub">Marca Personal · Psicóloga</div>
+    </div>
+    <button class="header-saved-btn" onclick="openSaved()">
+      ♡ Guardadas <span id="saved-count">0</span>
+    </button>
+  </div>
+  <!-- TABS -->
+  <div class="main-tabs" style="max-width:none;padding:0;">
+    <button class="main-tab active" onclick="switchTab('generador', this)">✦ Generador</button>
+    <button class="main-tab" onclick="switchTab('expandir', this)">✧ Expandir Idea</button>
+    <button class="main-tab" onclick="switchTab('analizar', this)">◈ Analizar Video</button>
+    <button class="main-tab" onclick="switchTab('config', this)">⚙ Config IA</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ══ SECCIÓN: GENERADOR ══ -->
+  <div class="section active" id="sec-generador">
+    <div class="section-header">
+      <div class="section-header-title">Ideas Infinitas</div>
+      <div class="section-header-desc">Filtrá por pilar y tipo · Ideas listas para grabar</div>
+    </div>
+
+    <!-- Filtro Nicho -->
+    <div class="filter-group">
+      <div class="filter-label">Pilar de Contenido</div>
+      <div class="filter-chips" id="chips-nicho">
+        <button class="chip active-rosa" data-nicho="todos" onclick="setNicho('todos',this)">Todos</button>
+        <button class="chip" data-nicho="acompanamiento" onclick="setNicho('acompanamiento',this)">Acompañamiento Emocional</button>
+        <button class="chip" data-nicho="relaciones" onclick="setNicho('relaciones',this)">Relaciones Amorosas</button>
+        <button class="chip" data-nicho="limites" onclick="setNicho('limites',this)">Límites & Autoestima</button>
+      </div>
+    </div>
+
+    <!-- Filtro Tipo -->
+    <div class="filter-group">
+      <div class="filter-label">Tipo de Contenido</div>
+      <div class="filter-chips" id="chips-tipo">
+        <button class="chip active-salvia" data-tipo="todos" onclick="setTipo('todos',this)">Todos</button>
+        <button class="chip" data-tipo="educativo" onclick="setTipo('educativo',this)">Educativo</button>
+        <button class="chip" data-tipo="storytelling" onclick="setTipo('storytelling',this)">Storytelling</button>
+        <button class="chip" data-tipo="alcance" onclick="setTipo('alcance',this)">Alcance</button>
+        <button class="chip" data-tipo="venta" onclick="setTipo('venta',this)">Venta</button>
+      </div>
+    </div>
+
+    <!-- Lista de ideas -->
+    <div class="ideas-list" id="ideas-list"></div>
+
+    <!-- Botones -->
+    <div class="generar-area">
+      <button class="btn-generar btn-generar-primary" onclick="generarNuevasIdeas()">
+        ↻ Generar nuevas ideas
+      </button>
+      <button class="btn-generar btn-generar-ia" onclick="generarConIA()">
+        ✦ Generar con IA (ideas únicas)
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN: EXPANDIR IDEA ══ -->
+  <div class="section" id="sec-expandir">
+    <div class="section-header">
+      <div class="section-header-title">Expandir una Idea</div>
+      <div class="section-header-desc">Dame un semi-gancho o frase inicial y la IA la desarrolla completa con guion detallado</div>
+    </div>
+
+    <div class="expandir-box">
+      <label>Tu idea o gancho inicial</label>
+      <textarea id="expandir-input" placeholder="Ej: 'Por qué seguís volviendo con alguien que sabe que te hace daño...' o 'Lo que nadie te dice sobre poner límites'"></textarea>
+
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:140px;">
+          <label style="font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:600;display:block;margin-bottom:5px;">Tipo de contenido</label>
+          <select id="expandir-tipo">
+            <option value="reel educativo">Reel educativo</option>
+            <option value="carrusel">Carrusel</option>
+            <option value="storytelling">Storytelling / POV</option>
+            <option value="reel de alcance">Reel de alcance viral</option>
+            <option value="contenido de venta">Contenido de venta suave</option>
+          </select>
+        </div>
+        <div style="flex:1;min-width:140px;">
+          <label style="font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:600;display:block;margin-bottom:5px;">Pilar</label>
+          <select id="expandir-pilar">
+            <option value="acompañamiento emocional">Acompañamiento emocional</option>
+            <option value="relaciones amorosas">Relaciones amorosas</option>
+            <option value="límites y autoestima">Límites & autoestima</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-generar btn-generar-ia" style="margin-top:14px;width:100%;" onclick="expandirIdea()">
+        ✦ Expandir con IA
+      </button>
+
+      <div class="result-box" id="expandir-result"></div>
+
+      <button class="btn-guardar" id="btn-guardar-expandida" style="display:none;margin-top:10px;width:100%;text-align:center;padding:10px;" onclick="guardarExpandida()">
+        ♡ Guardar esta idea expandida
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN: ANALIZAR VIDEO ══ -->
+  <div class="section" id="sec-analizar">
+    <div class="section-header">
+      <div class="section-header-title">Analizar Guion</div>
+      <div class="section-header-desc">Pegá el guion de un video que ya tuvo resultados y la IA lo adapta a tu marca personal</div>
+    </div>
+
+    <div class="analizar-steps">
+      <div class="step-card">
+        <div class="step-card-num">Paso 01</div>
+        <div class="step-card-title">Pegá el guion original</div>
+        <textarea id="analizar-input" placeholder="Pegá aquí el guion o transcripción del video que quieras analizar y adaptar..." style="min-height:120px;"></textarea>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-num">Paso 02</div>
+        <div class="step-card-title">¿Qué querés que haga la IA?</div>
+        <div class="filter-chips" style="margin-bottom:10px;">
+          <button class="chip active-rosa" data-accion="adaptar" onclick="setAccion('adaptar',this)">Adaptar a mi marca</button>
+          <button class="chip" data-accion="analizar" onclick="setAccion('analizar',this)">Analizar estructura</button>
+          <button class="chip" data-accion="versiones" onclick="setAccion('versiones',this)">3 versiones nuevas</button>
+        </div>
+        <button class="btn-generar btn-generar-ia" style="width:100%;" onclick="analizarVideo()">
+          ◈ Procesar con IA
+        </button>
+      </div>
+
+      <div class="result-box" id="analizar-result" style="display:none;"></div>
+
+      <button class="btn-guardar" id="btn-guardar-analizado" style="display:none;width:100%;text-align:center;padding:10px;" onclick="guardarAnalizado()">
+        ♡ Guardar resultado
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SECCIÓN: CONFIG ══ -->
+  <div class="section" id="sec-config">
+    <div class="section-header">
+      <div class="section-header-title">Configuración</div>
+      <div class="section-header-desc">Configurá tu API key de OpenAI para habilitar todas las funciones de IA</div>
+    </div>
+
+    <div style="background:var(--blanco-puro);border:1px solid var(--gris-light);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);">
+      <p style="font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:600;margin-bottom:6px;">API Key de OpenAI</p>
+      <p style="font-size:0.78rem;color:var(--gris);margin-bottom:14px;line-height:1.5;">Tu key se guarda solo en tu navegador (localStorage) y nunca sale de tu dispositivo. Podés obtener una gratis en <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--rosa);">platform.openai.com</a> — el modelo <strong>gpt-4o-mini</strong> para respuestas más inteligentes y creativas.</p>
+      <input type="text" id="api-key-input" placeholder="sk-..." style="margin-bottom:10px;">
+      <button class="btn-generar btn-generar-primary" style="width:100%;" onclick="saveApiKey()">Guardar Key</button>
+
+      <div style="margin-top:16px;padding:12px;background:var(--blanco);border-radius:var(--radius-sm);border:1px solid var(--gris-light);">
+        <p style="font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:700;margin-bottom:6px;color:var(--salvia);">Estado actual</p>
+        <p style="font-size:0.78rem;color:var(--gris);" id="key-status-text">Sin key configurada · Funciones de IA desactivadas</p>
+      </div>
+
+      <div style="margin-top:18px;padding:14px;background:var(--rosa-pale);border-radius:var(--radius-sm);border-left:3px solid var(--rosa);">
+        <p style="font-family:'Poppins',sans-serif;font-size:0.72rem;font-weight:700;margin-bottom:5px;">💡 Tip para usar gratis</p>
+        <p style="font-size:0.78rem;color:var(--gris);line-height:1.5;">OpenAI da $5 de crédito gratuito al registrarte. Con <strong>gpt-4o-mini</strong> y $5 de saldo tenés para cientos de generaciones completas. Es el mejor balance entre calidad e inteligencia del modelo.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL GUARDADAS -->
+<div class="modal-overlay" id="saved-modal" onclick="closeSavedOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Ideas Guardadas ♡</div>
+      <button class="modal-close" onclick="closeSaved()">×</button>
+    </div>
+    <div id="saved-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// BASE DE IDEAS PREDEFINIDAS
+// ═══════════════════════════════════════════════════
+
+const IDEAS_DB = [
+  // ACOMPAÑAMIENTO + EDUCATIVO
+  {
+    nicho: "acompanamiento", tipo: "educativo",
+    titulo: "5 señales de que estás en agotamiento emocional (y lo normalizas)",
+    desc: "Validación emocional, síntomas cotidianos que pasan desapercibidos.",
+    estructura: [
+      { nombre: "Hook visual + frase de identificación", ejemplo: "«Si llegas al final del día sin saber por qué te sientes tan vacía, esto es para ti.» — aparecés en cámara con luz suave, tono bajo, mirada directa." },
+      { nombre: "Validación inicial", ejemplo: "«No es flojera. No es exageración. Tu cuerpo y tu mente están mandando señales que merecen ser escuchadas.»" },
+      { nombre: "Señal 1 con ejemplo cotidiano", ejemplo: "«Te irritas fácil por cosas pequeñas. Ayer perdiste la paciencia porque el celular tardó en cargar. Eso no es tu carácter, es agotamiento.»" },
+      { nombre: "Señales 2 a 5 (una por slide o corte)", ejemplo: "«Ya no tienes ganas de hacer cosas que antes te gustaban. Sientes que no tienes espacio emocional para nadie más. Te despiertas cansada. Lloras sin saber bien por qué.»" },
+      { nombre: "Cierre validante + CTA suave", ejemplo: "«Reconocerlo ya es un paso enorme. Si esto resonó contigo, guarda este video para cuando lo necesites. Y si sientes que ya no puedes sola, aquí estoy.»" }
+    ]
+  },
+  {
+    nicho: "acompanamiento", tipo: "educativo",
+    titulo: "¿Qué es la regulación emocional y por qué nadie te la enseñó?",
+    desc: "Psicoeducación accesible sobre regulación emocional desde un enfoque cercano.",
+    estructura: [
+      { nombre: "Hook pregunta directa", ejemplo: "«¿Alguna vez sentiste que tus emociones te manejan a ti y no al revés? Eso tiene una explicación.»" },
+      { nombre: "Problema / normalización", ejemplo: "«Nadie nos enseña qué hacer con lo que sentimos. Nos enseñan a aguantar, a callar, a 'no llorar por eso'.»" },
+      { nombre: "Qué ES regular (explicación simple)", ejemplo: "«Regular no significa no sentir. Significa que puedes sentirlo sin que te destruya. Como una ola que llega, la surfeas, y pasa.»" },
+      { nombre: "Herramienta práctica #1", ejemplo: "«Antes de reaccionar, nombra lo que sientes en voz alta. 'Estoy enojada.' 'Estoy asustada.' Nombrar reduce la intensidad.»" },
+      { nombre: "Herramienta práctica #2", ejemplo: "«Pregúntate: ¿esto que siento es proporcional a lo que pasó? Si la respuesta es no, hay algo más detrás.»" },
+      { nombre: "CTA reflexivo", ejemplo: "«¿Cuál de estas emociones te cuesta más manejar? Cuéntame en los comentarios.»" }
+    ]
+  },
+  {
+    nicho: "acompanamiento", tipo: "storytelling",
+    titulo: "POV: Te despiertas un miércoles sintiéndote completamente vacía",
+    desc: "Storytelling emocional que valida el agotamiento desde dentro.",
+    estructura: [
+      { nombre: "Escena de apertura — POV íntimo", ejemplo: "«Son las 7am. La alarma suena. La apagas. La vuelves a apagar. No es pereza. Es que abrir los ojos se siente como un esfuerzo enorme.»" },
+      { nombre: "Pensamiento interno honesto", ejemplo: "«Y lo peor es que no sabes por qué. No pasó nada 'grave'. Tu vida 'está bien'. Pero tú no estás bien, y no entiendes por qué.»" },
+      { nombre: "Validación psicológica", ejemplo: "«Eso que sientes tiene nombre: puede ser agotamiento emocional acumulado. El cuerpo guarda todo lo que la mente decide ignorar.»" },
+      { nombre: "Giro — la invitación", ejemplo: "«No tienes que saber exactamente qué te pasa para merecer ayuda. Solo tienes que notar que algo no está bien.»" },
+      { nombre: "Cierre cálido", ejemplo: "«Si esta mañana fuiste tú, quiero que sepas que no estás exagerando. Y que no tienes que cargarlo sola.»" }
+    ]
+  },
+  {
+    nicho: "acompanamiento", tipo: "alcance",
+    titulo: "Nadie habla de lo cansada que te deja sentir demasiado",
+    desc: "Frase identificable para mujeres altamente sensibles y empáticas.",
+    estructura: [
+      { nombre: "Hook visual impactante (texto en pantalla)", ejemplo: "«La gente te dice 'eres muy sensible' como si fuera un defecto.»" },
+      { nombre: "Desarrollo rápido (15-20 seg)", ejemplo: "«Pero nadie habla de lo que cuesta absorber el dolor de todos, sentir todo con tanta intensidad, y aun así seguir funcionando.»" },
+      { nombre: "Giro + validación", ejemplo: "«Ser altamente sensible no es exagerar. Es percibir el mundo a más volumen que los demás. Y eso agota.»" },
+      { nombre: "CTA viral", ejemplo: "«Etiqueta a esa amiga que siente todo muy fuerte 🌸» — genera compartir." }
+    ]
+  },
+  // RELACIONES + EDUCATIVO
+  {
+    nicho: "relaciones", tipo: "educativo",
+    titulo: "Por qué no puedes dejar de pensar en alguien que no te trata bien",
+    desc: "Apego ansioso, trauma bonding y activación del sistema de recompensa.",
+    estructura: [
+      { nombre: "Hook fuerte — pregunta íntima", ejemplo: "«¿Por qué no puedes sacártelo de la cabeza aunque sepas que no te hace bien? Esto lo explica la psicología.»" },
+      { nombre: "Explicación del trauma bonding (sin tecnicismos)", ejemplo: "«Cuando alguien te da amor intermitente —a veces cariño, a veces frialdad— tu cerebro entra en modo búsqueda constante. Como cuando pierdes la señal del wifi.»" },
+      { nombre: "El ciclo que engancha", ejemplo: "«Discuten → se aleja → lo extrañas → vuelve → te sientes aliviada. Ese alivio se siente como amor. Pero en realidad es tu sistema nervioso queriendo calmarse.»" },
+      { nombre: "Qué está pasando realmente", ejemplo: "«No es que lo amas demasiado. Es que tu cuerpo aprendió a vivir en alerta por él. Y salir de eso requiere trabajo, no fuerza de voluntad.»" },
+      { nombre: "CTA empático", ejemplo: "«Si esto resonó contigo, guarda este video. Y si sientes que no puedes sola, sé que a veces simplemente no se puede. Estoy aquí.»" }
+    ]
+  },
+  {
+    nicho: "relaciones", tipo: "educativo",
+    titulo: "3 comportamientos que parecen amor pero son dependencia emocional",
+    desc: "Diferencias clave entre vínculo sano y dependencia emocional.",
+    estructura: [
+      { nombre: "Hook identificable", ejemplo: "«¿Y si lo que crees que es amor en realidad es miedo? Esto puede cambiar cómo ves tu relación.»" },
+      { nombre: "Comportamiento 1 con ejemplo", ejemplo: "«Necesitar hablar con él para sentirte bien. No es conexión, es regulación emocional a través de otra persona. Si él no responde, entras en pánico.»" },
+      { nombre: "Comportamiento 2", ejemplo: "«Adaptar tu forma de ser para que no se enoje. Dejas de ser tú para que él se quede. Eso no es amor, es miedo al abandono.»" },
+      { nombre: "Comportamiento 3", ejemplo: "«Perdonar constantemente porque 'cambiará'. La dependencia emocional confunde el apego con la esperanza.»" },
+      { nombre: "Distinción clara — ¿cómo es el amor sano?", ejemplo: "«El amor sano también tiene miedo a veces, pero no opera desde el miedo. Puedes estar sola y estar bien. La relación te suma, no te sostiene.»" },
+      { nombre: "CTA reflexivo", ejemplo: "«¿Reconociste alguno de estos en ti? No es un juicio, es información valiosa.»" }
+    ]
+  },
+  {
+    nicho: "relaciones", tipo: "storytelling",
+    titulo: "Lo que nadie te dice cuando termina una relación que no fue amor sano",
+    desc: "Storytelling honesto sobre el duelo de relaciones que duelen diferente.",
+    estructura: [
+      { nombre: "Apertura íntima", ejemplo: "«Terminaron. Y lo raro es que no sabes si llorar o respirar. Porque una parte de ti siente alivio y eso te confunde.»" },
+      { nombre: "Validar la confusión", ejemplo: "«No todas las rupturas se sienten iguales. Cuando termina algo que no fue sano, el dolor se mezcla con culpa, con alivio, con nostalgia de lo que pudo ser.»" },
+      { nombre: "Lo que nadie dice", ejemplo: "«Nadie te dice que extrañar no siempre significa que fue bueno. Que puedes extrañar a alguien y saber que no puede estar en tu vida.»" },
+      { nombre: "Normalización del proceso", ejemplo: "«El duelo de una relación tóxica puede ser más largo y confuso que el de una relación sana. Porque también estás llorando la versión de ti que se perdió en ese vínculo.»" },
+      { nombre: "Cierre sostenedor", ejemplo: "«Date el tiempo que necesitas. No tienes que recuperarte rápido ni explicarle a nadie por qué aún duele.»" }
+    ]
+  },
+  {
+    nicho: "relaciones", tipo: "alcance",
+    titulo: "La ansiedad que sientes cuando no te contesta no es tuya, es apego",
+    desc: "Frase viral de alta identificación para mujeres con apego ansioso.",
+    estructura: [
+      { nombre: "Texto en pantalla — frase gancho", ejemplo: "«Esa angustia que sientes cuando tarda en responderte no es tuya. Es tu estilo de apego hablando.»" },
+      { nombre: "Explicación rápida (10 seg)", ejemplo: "«Si de niña el cariño fue inconsistente, tu sistema nervioso aprendió que el silencio = abandono. Por eso tu cuerpo reacciona tan fuerte.»" },
+      { nombre: "Validación + esperanza", ejemplo: "«No es que eres intensa. Es que tu sistema de alarma está calibrado diferente. Y eso puede trabajarse.»" },
+      { nombre: "CTA", ejemplo: "«¿Esto te lo explicaron alguna vez? Porque debería ser educación obligatoria 💗»" }
+    ]
+  },
+  {
+    nicho: "relaciones", tipo: "venta",
+    titulo: "Hay cosas que solo se entienden cuando alguien te acompaña a verlas",
+    desc: "Contenido de venta suave enfocado en el valor del proceso terapéutico.",
+    estructura: [
+      { nombre: "Apertura reflexiva", ejemplo: "«He hablado con muchas mujeres que saben perfectamente qué les pasa. Lo leyeron, lo escucharon, lo entienden. Pero algo sigue sin cambiar.»" },
+      { nombre: "El problema real", ejemplo: "«Saber que tienes apego ansioso no alcanza para dejar de sentirlo. Porque el trabajo no es solo intelectual. Es emocional, es corporal, es profundo.»" },
+      { nombre: "El valor del acompañamiento", ejemplo: "«En terapia pasan cosas que no pasan leyendo posts. Hay un espacio donde puedes ser completamente honesta, sin miedo a ser juzgada.»" },
+      { nombre: "Invitación cálida (no venta agresiva)", ejemplo: "«Si sientes que estás lista para empezar a trabajar esto de verdad, puedo acompañarte. El link para conocer más sobre mis sesiones está en mi bio.»" }
+    ]
+  },
+  // LÍMITES + EDUCATIVO
+  {
+    nicho: "limites", tipo: "educativo",
+    titulo: "Por qué poner límites te genera culpa (y por qué eso no es tuyo)",
+    desc: "Psicoeducación sobre culpa, límites y mandatos aprendidos.",
+    estructura: [
+      { nombre: "Hook identificable", ejemplo: "«¿Alguna vez dijiste 'no' y luego te sentiste terrible? Eso no es casualidad.»" },
+      { nombre: "La raíz del problema", ejemplo: "«Desde pequeñas aprendimos que ser buenas, complacientes y disponibles era lo que nos hacía queribles. El límite se sentía como traición.»" },
+      { nombre: "Qué pasa en el cuerpo", ejemplo: "«Cuando pones un límite y sientes culpa, tu sistema nervioso está activando una alarma aprendida. No una verdad. Una alarma.»" },
+      { nombre: "La distinción clave", ejemplo: "«Culpa real = lastimé a alguien. Culpa falsa = dejé de complacer a alguien. ¿Cuál es la tuya casi siempre?»" },
+      { nombre: "CTA + reflexión", ejemplo: "«Poner límites no es ser mala persona. Es respetarte. Y eso, aunque al principio duela, te enseña a quererte diferente.»" }
+    ]
+  },
+  {
+    nicho: "limites", tipo: "educativo",
+    titulo: "La diferencia entre límite sano y muro emocional",
+    desc: "Distinción práctica para mujeres que confunden protección con cierre emocional.",
+    estructura: [
+      { nombre: "Hook curiosidad", ejemplo: "«Hay una delgada línea entre protegerte y cerrarte. Y muchas veces la cruzamos sin darnos cuenta.»" },
+      { nombre: "Definición del límite sano", ejemplo: "«Un límite sano dice: 'esto no lo acepto, pero sigo disponible para lo que sí me nutre.' Viene desde la autoestima.»" },
+      { nombre: "Definición del muro emocional", ejemplo: "«Un muro dice: 'nadie puede acercarse porque así no me lastiman.' Viene del miedo, no del amor propio.»" },
+      { nombre: "¿Cómo sabes cuál es tuyo?", ejemplo: "«El límite te da paz. El muro te da soledad que sientes como seguridad.»" },
+      { nombre: "Cierre + CTA", ejemplo: "«¿Cuándo fue la última vez que te cerraste cuando en realidad necesitabas un límite? Cuéntame.»" }
+    ]
+  },
+  {
+    nicho: "limites", tipo: "storytelling",
+    titulo: "El día que aprendí que 'no' es una frase completa",
+    desc: "Historia personal sobre el proceso de aprender a decir no sin justificarse.",
+    estructura: [
+      { nombre: "Escena anecdótica (puede ser cliente, puede ser tuya)", ejemplo: "«Había una paciente que me contó que necesitaba tres párrafos de justificación para cancelar un plan. Tres párrafos. Para alguien que ni siquiera era tan cercano.»" },
+      { nombre: "El patrón de fondo", ejemplo: "«Cuando necesitas justificar cada 'no', en el fondo estás pidiendo permiso para priorizarte. Y eso duele mucho.»" },
+      { nombre: "El aprendizaje", ejemplo: "«'No puedo ir' es una frase completa. 'No quiero hacer eso' también. No necesitas convencer a nadie de que tus razones son válidas.»" },
+      { nombre: "El proceso (honestidad)", ejemplo: "«No es instantáneo. Al principio el 'no' sale con miedo, con la voz temblorosa. Pero se practica. Y cada vez sale más entero.»" },
+      { nombre: "Cierre cálido", ejemplo: "«¿Cuándo fue la última vez que dijiste no sin pedir disculpas? Si todavía no llegás ahí, no hay problema. Es un camino, no un interruptor.»" }
+    ]
+  },
+  {
+    nicho: "limites", tipo: "alcance",
+    titulo: "Si tu 'sí' viene del miedo, no es un sí. Es rendición.",
+    desc: "Frase de alto impacto viral sobre límites y miedo al abandono.",
+    estructura: [
+      { nombre: "Frase en pantalla — pausa dramática", ejemplo: "«Si dices sí porque tienes miedo a que se enoje, se aleje o te deje de querer... eso no es un sí. Es rendición.»" },
+      { nombre: "Expansión rápida (10-15 seg)", ejemplo: "«El 'sí' sano viene de querer. El 'sí' tóxico viene de no poder tolerar el malestar de decir no.»" },
+      { nombre: "Pregunta espejo", ejemplo: "«¿Cuántas veces en la última semana dijiste sí cuando querías decir no?»" },
+      { nombre: "CTA compartir", ejemplo: "«Guarda esto para el día que dudes 🌿»" }
+    ]
+  },
+  {
+    nicho: "limites", tipo: "venta",
+    titulo: "¿Y si empezaras a construir relaciones desde el amor propio y no desde el miedo?",
+    desc: "Contenido de venta suave que invita al proceso terapéutico para autoestima.",
+    estructura: [
+      { nombre: "Pregunta semilla", ejemplo: "«¿Cómo serían tus relaciones si no tuvieras miedo de que la gente se fuera si eres tú misma?»" },
+      { nombre: "Pintar el resultado (no el proceso)", ejemplo: "«Amar desde la autoestima se siente diferente. No te anula. No te cambia. No te hace pequeña para caber en el espacio de otra persona.»" },
+      { nombre: "El camino real", ejemplo: "«No es un proceso rápido. Pero es uno de los más transformadores que existe. Y no tienes que hacerlo sola.»" },
+      { nombre: "Invitación suave", ejemplo: "«Si sientes que es momento de empezar a trabajar esto, me encantaría acompañarte. Consulta el link en bio para saber cómo funciona.»" }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════
+
+let currentNicho = 'todos';
+let currentTipo = 'todos';
+let savedIdeas = JSON.parse(localStorage.getItem('psi_saved_ideas') || '[]');
+let currentAccion = 'adaptar';
+let lastExpandedResult = '';
+let lastAnalyzedResult = '';
+
+function getApiKey() {
+  return localStorage.getItem('openai_api_key') || '';
+}
+
+// ═══════════════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════════════
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  el.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+// FILTROS
+// ═══════════════════════════════════════════════════
+
+function setNicho(nicho, el) {
+  currentNicho = nicho;
+  document.querySelectorAll('#chips-nicho .chip').forEach(c => c.classList.remove('active-rosa'));
+  el.classList.add('active-rosa');
+  renderIdeas();
+}
+function setTipo(tipo, el) {
+  currentTipo = tipo;
+  document.querySelectorAll('#chips-tipo .chip').forEach(c => c.classList.remove('active-salvia'));
+  el.classList.add('active-salvia');
+  renderIdeas();
+}
+function setAccion(accion, el) {
+  currentAccion = accion;
+  document.querySelectorAll('[data-accion]').forEach(c => c.classList.remove('active-rosa'));
+  el.classList.add('active-rosa');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER IDEAS
+// ═══════════════════════════════════════════════════
+
+let shownIndices = [];
+
+function renderIdeas() {
+  const filtered = IDEAS_DB.filter(i => {
+    const matchNicho = currentNicho === 'todos' || i.nicho === currentNicho;
+    const matchTipo = currentTipo === 'todos' || i.tipo === currentTipo;
+    return matchNicho && matchTipo;
+  });
+
+  const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+  const toShow = shuffled.slice(0, Math.min(4, shuffled.length));
+  const list = document.getElementById('ideas-list');
+
+  if (toShow.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🌸</div><div class="empty-state-text">No hay ideas para esta combinación.<br>Probá con otros filtros.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = toShow.map((idea, idx) => buildIdeaCard(idea, idx)).join('');
+}
+
+function buildIdeaCard(idea, idx) {
+  const nichoLabel = { acompanamiento: 'Acompañamiento', relaciones: 'Relaciones', limites: 'Límites & Autoestima' };
+  const tipoLabel = { educativo: 'Educativo', storytelling: 'Storytelling', alcance: 'Alcance', venta: 'Venta' };
+  const tipoClass = { educativo: 'tag-salvia', storytelling: 'tag-nicho', alcance: 'tag-tipo', venta: 'tag-tipo' };
+
+  const isSaved = savedIdeas.some(s => s.titulo === idea.titulo);
+
+  return `
+    <div class="idea-card" id="card-${idx}">
+      <div class="idea-card-top">
+        <span class="tag tag-nicho">${nichoLabel[idea.nicho] || idea.nicho}</span>
+        <span class="tag ${tipoClass[idea.tipo] || 'tag-tipo'}">${tipoLabel[idea.tipo] || idea.tipo}</span>
+      </div>
+      <div class="idea-title">${idea.titulo}</div>
+      <div class="idea-desc">${idea.desc}</div>
+      <div class="idea-actions">
+        <button class="btn-ver" onclick="toggleEstructura(${idx})">
+          <span id="ver-text-${idx}">Ver estructura ▾</span>
+        </button>
+        <button class="btn-guardar ${isSaved ? 'saved' : ''}" id="save-btn-${idx}" onclick="guardarIdea(${idx}, this, '${idea.titulo.replace(/'/g,"\\'")}', '${idea.nicho}', '${idea.tipo}')">
+          ${isSaved ? '♡ Guardada' : '+ Guardar'}
+        </button>
+      </div>
+      <div class="estructura-box" id="estructura-${idx}">
+        <div class="estructura-titulo">Estructura sugerida + guion de ejemplo</div>
+        ${idea.estructura.map((paso, pi) => `
+          <div class="estructura-paso">
+            <div class="paso-num">${pi + 1}</div>
+            <div class="paso-content">
+              <div class="paso-name">${paso.nombre}</div>
+              <div class="paso-ejemplo">💬 Ejemplo: ${paso.ejemplo}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function toggleEstructura(idx) {
+  const box = document.getElementById('estructura-' + idx);
+  const text = document.getElementById('ver-text-' + idx);
+  box.classList.toggle('open');
+  text.textContent = box.classList.contains('open') ? 'Ocultar estructura ▴' : 'Ver estructura ▾';
+}
+
+function generarNuevasIdeas() {
+  renderIdeas();
+  showToast('Nuevas ideas generadas ✦');
+}
+
+// ═══════════════════════════════════════════════════
+// GUARDAR IDEAS
+// ═══════════════════════════════════════════════════
+
+function guardarIdea(idx, btn, titulo, nicho, tipo) {
+  const already = savedIdeas.some(s => s.titulo === titulo);
+  if (already) {
+    savedIdeas = savedIdeas.filter(s => s.titulo !== titulo);
+    btn.textContent = '+ Guardar';
+    btn.classList.remove('saved');
+    showToast('Idea eliminada de guardadas');
+  } else {
+    savedIdeas.push({ titulo, nicho, tipo, fecha: new Date().toLocaleDateString('es') });
+    btn.textContent = '♡ Guardada';
+    btn.classList.add('saved');
+    showToast('¡Idea guardada! ♡');
+  }
+  localStorage.setItem('psi_saved_ideas', JSON.stringify(savedIdeas));
+  updateSavedCount();
+}
+
+function updateSavedCount() {
+  document.getElementById('saved-count').textContent = savedIdeas.length;
+}
+
+function openSaved() {
+  const list = document.getElementById('saved-list');
+  if (savedIdeas.length === 0) {
+    list.innerHTML = '<div class="saved-empty">Todavía no guardaste ninguna idea 🌸<br>Explorá el generador y guarda las que más te gusten.</div>';
+  } else {
+    list.innerHTML = savedIdeas.map((s, i) => `
+      <div class="saved-item">
+        <button class="btn-remove" onclick="removeSaved(${i})">×</button>
+        <div class="saved-item-title">${s.titulo}</div>
+        <div class="saved-item-meta">${s.nicho} · ${s.tipo} · ${s.fecha || ''}</div>
+      </div>
+    `).join('');
+  }
+  document.getElementById('saved-modal').classList.add('open');
+}
+
+function closeSaved() {
+  document.getElementById('saved-modal').classList.remove('open');
+}
+function closeSavedOutside(e) {
+  if (e.target.id === 'saved-modal') closeSaved();
+}
+
+function removeSaved(idx) {
+  savedIdeas.splice(idx, 1);
+  localStorage.setItem('psi_saved_ideas', JSON.stringify(savedIdeas));
+  updateSavedCount();
+  openSaved();
+}
+
+// ═══════════════════════════════════════════════════
+// IA — GENERAR CON IA (GENERADOR)
+// ═══════════════════════════════════════════════════
+
+const BRAND_CONTEXT = `
+Eres un estratega de contenido para redes sociales especializado en marcas personales de psicología.
+La marca es de una PSICÓLOGA con estas características:
+- Nicho: mujeres jóvenes (20-35 años) con dificultades emocionales y relacionales
+- Pilares: (1) Acompañamiento emocional, (2) Relaciones amorosas, (3) Límites y autoestima
+- Tono: cálido, femenino, cercano, validante, humano, reflexivo, elegante. NUNCA clínico, NUNCA agresivo, NUNCA académico en exceso.
+- Tipos de contenido: Educativo (50%), Storytelling (25%), Alcance (15%), Venta (10%)
+- Plataforma: Instagram y TikTok (reels y carruseles)
+- La voz de la marca habla como "una psicóloga que se siente como amiga inteligente": valida antes de educar, usa ejemplos cotidianos, evita tecnicismos.
+Responde siempre en español.
+`;
+
+async function callOpenAI(messages) {
+  const key = getApiKey();
+  if (!key) {
+    showToast('⚠ Configurá tu API key en la pestaña Config IA');
+    return null;
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({ model: 'gpt-4o-mini', max_tokens: 1500, temperature: 0.85, messages })
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || 'Error de API');
+  }
+  const data = await res.json();
+  return data.choices[0].message.content;
+}
+
+async function generarConIA() {
+  const btn = document.querySelector('.btn-generar-ia');
+  btn.innerHTML = '<span class="spinner dark"></span> Generando ideas únicas<span class="loading-dots"></span>';
+  btn.disabled = true;
+
+  const nichoLabel = { todos: 'cualquier pilar', acompanamiento: 'acompañamiento emocional', relaciones: 'relaciones amorosas', limites: 'límites y autoestima' };
+  const tipoLabel = { todos: 'cualquier tipo', educativo: 'educativo', storytelling: 'storytelling', alcance: 'alcance/viral', venta: 'venta suave' };
+
+  const prompt = `${BRAND_CONTEXT}
+
+Genera 3 ideas ÚNICAS y ORIGINALES de contenido para Instagram/TikTok.
+Pilar de contenido: ${nichoLabel[currentNicho]}
+Tipo de contenido: ${tipoLabel[currentTipo]}
+
+Para cada idea, devuelve EXACTAMENTE este formato:
+
+---IDEA---
+TÍTULO: [el gancho/título del video o carrusel]
+DESCRIPCIÓN: [una línea describiendo el concepto]
+TIPO: [educativo / storytelling / alcance / venta]
+PILAR: [acompañamiento / relaciones / límites]
+ESTRUCTURA:
+1. [nombre del paso] | Ejemplo: [cómo guionizarlo literalmente, en primera persona o con el texto exacto que diría]
+2. [nombre del paso] | Ejemplo: [...]
+3. [nombre del paso] | Ejemplo: [...]
+4. [nombre del paso] | Ejemplo: [...]
+5. [nombre del paso] | Ejemplo: [...]
+---FIN---
+
+Sé creativa, evita ideas genéricas. Las ideas deben sonar auténticas, no como plantillas.`;
+
+  try {
+    const result = await callOpenAI([{ role: 'user', content: prompt }]);
+    if (!result) { btn.innerHTML = '✦ Generar con IA (ideas únicas)'; btn.disabled = false; return; }
+
+    const ideas = parseIAIdeas(result);
+    const list = document.getElementById('ideas-list');
+
+    if (ideas.length === 0) {
+      list.innerHTML = `<div style="background:var(--blanco-puro);border:1px solid var(--gris-light);border-radius:var(--radius);padding:20px;white-space:pre-wrap;font-size:0.84rem;line-height:1.6;box-shadow:var(--shadow);">${result}</div>`;
+    } else {
+      list.innerHTML = ideas.map((idea, idx) => buildIdeaCard(idea, 'ia_' + idx)).join('');
+    }
+    showToast('¡Ideas únicas generadas con IA! ✦');
+  } catch(e) {
+    showToast('Error: ' + e.message);
+  }
+
+  btn.innerHTML = '✦ Generar con IA (ideas únicas)';
+  btn.disabled = false;
+}
+
+function parseIAIdeas(text) {
+  const ideas = [];
+  const blocks = text.split('---IDEA---').filter(b => b.trim());
+
+  for (const block of blocks) {
+    try {
+      const tituloM = block.match(/TÍTULO:\s*(.+)/);
+      const descM = block.match(/DESCRIPCIÓN:\s*(.+)/);
+      const tipoM = block.match(/TIPO:\s*(\w+)/);
+      const pilarM = block.match(/PILAR:\s*(.+)/);
+
+      if (!tituloM) continue;
+
+      const estructuraSection = block.split('ESTRUCTURA:')[1] || '';
+      const pasos = [];
+      const pasoRegex = /\d+\.\s*([^|]+)\|\s*Ejemplo:\s*(.+?)(?=\n\d+\.|\n---FIN|$)/gs;
+      let m;
+      while ((m = pasoRegex.exec(estructuraSection)) !== null) {
+        pasos.push({ nombre: m[1].trim(), ejemplo: m[2].trim() });
+      }
+
+      const tipoRaw = (tipoM?.[1] || 'educativo').toLowerCase();
+      const tipoMap = { educativo: 'educativo', storytelling: 'storytelling', alcance: 'alcance', venta: 'venta' };
+
+      const pilarRaw = (pilarM?.[1] || 'acompanamiento').toLowerCase();
+      const pilarMap = { 'acompañamiento': 'acompanamiento', 'acompanamiento': 'acompanamiento', relaciones: 'relaciones', límites: 'limites', limites: 'limites' };
+
+      ideas.push({
+        nicho: pilarMap[pilarRaw] || 'acompanamiento',
+        tipo: tipoMap[tipoRaw] || 'educativo',
+        titulo: tituloM[1].trim(),
+        desc: descM?.[1].trim() || '',
+        estructura: pasos.length > 0 ? pasos : [{ nombre: 'Ver resultado completo', ejemplo: estructuraSection.trim().substring(0, 300) }]
+      });
+    } catch(e) { continue; }
+  }
+  return ideas;
+}
+
+// ═══════════════════════════════════════════════════
+// IA — EXPANDIR IDEA
+// ═══════════════════════════════════════════════════
+
+async function expandirIdea() {
+  const input = document.getElementById('expandir-input').value.trim();
+  if (!input) { showToast('Escribe tu idea o gancho primero'); return; }
+
+  const tipo = document.getElementById('expandir-tipo').value;
+  const pilar = document.getElementById('expandir-pilar').value;
+
+  const btn = document.querySelector('#sec-expandir .btn-generar-ia');
+  btn.innerHTML = '<span class="spinner dark"></span> Expandiendo<span class="loading-dots"></span>';
+  btn.disabled = true;
+
+  const resultBox = document.getElementById('expandir-result');
+  resultBox.classList.remove('visible');
+
+  const prompt = `${BRAND_CONTEXT}
+
+Tengo este semi-gancho o idea inicial para contenido:
+"${input}"
+
+Tipo de contenido que quiero crear: ${tipo}
+Pilar de marca: ${pilar}
+
+Desarrolla esta idea en un guion COMPLETO y detallado para que pueda grabarlo directamente. Incluye:
+
+1. **GANCHO MEJORADO** (primeros 3 segundos — debe parar el scroll)
+2. **GUION PASO A PASO** (cada sección con el texto exacto que diría, en primera persona, con el tono cálido y cercano de la marca)
+3. **TEXTO EN PANTALLA** (las frases clave que aparecerían como subtítulos o texto visual)
+4. **CTA FINAL** (llamado a la acción suave y elegante)
+5. **CAPTION SUGERIDO** (para el post en Instagram — 3-4 líneas + hashtags relevantes)
+
+Sé específica y concreta. El guion debe sonar natural, humano, no robótico.`;
+
+  try {
+    const result = await callOpenAI([{ role: 'user', content: prompt }]);
+    if (!result) { btn.innerHTML = '✦ Expandir con IA'; btn.disabled = false; return; }
+
+    lastExpandedResult = result;
+    resultBox.innerHTML = formatResult(result);
+    resultBox.classList.add('visible');
+    document.getElementById('btn-guardar-expandida').style.display = 'block';
+    showToast('¡Idea expandida! ✦');
+  } catch(e) {
+    showToast('Error: ' + e.message);
+  }
+
+  btn.innerHTML = '✦ Expandir con IA';
+  btn.disabled = false;
+}
+
+function guardarExpandida() {
+  const input = document.getElementById('expandir-input').value.trim();
+  savedIdeas.push({
+    titulo: '✧ ' + input.substring(0, 60) + (input.length > 60 ? '...' : ''),
+    nicho: document.getElementById('expandir-pilar').value,
+    tipo: document.getElementById('expandir-tipo').value,
+    fecha: new Date().toLocaleDateString('es'),
+    contenido: lastExpandedResult
+  });
+  localStorage.setItem('psi_saved_ideas', JSON.stringify(savedIdeas));
+  updateSavedCount();
+  showToast('Idea expandida guardada ♡');
+}
+
+// ═══════════════════════════════════════════════════
+// IA — ANALIZAR VIDEO
+// ═══════════════════════════════════════════════════
+
+async function analizarVideo() {
+  const input = document.getElementById('analizar-input').value.trim();
+  if (!input) { showToast('Pegá el guion del video primero'); return; }
+
+  const btn = document.querySelector('#sec-analizar .btn-generar-ia');
+  btn.innerHTML = '<span class="spinner dark"></span> Procesando<span class="loading-dots"></span>';
+  btn.disabled = true;
+
+  const resultBox = document.getElementById('analizar-result');
+  resultBox.style.display = 'none';
+
+  let instruccion = '';
+  if (currentAccion === 'adaptar') {
+    instruccion = `Adapta este guion COMPLETAMENTE a la identidad de marca de la psicóloga. Mantén la estructura que funcionó, pero transforma:
+- El tema/ángulo al nicho de bienestar emocional y relaciones
+- El tono al tono cálido, femenino y validante de la marca
+- El lenguaje para que hable directamente a mujeres de 20-35 años
+- El gancho para que sea identificable emocionalmente
+Entrega el guion adaptado completo, listo para grabar.`;
+  } else if (currentAccion === 'analizar') {
+    instruccion = `Analiza la estructura de este guion exitoso e identifica:
+1. **Por qué funciona** (elementos que generan engagement)
+2. **Estructura desglosada** (cada componente con su función)
+3. **El gancho** — cómo está construido y por qué para el scroll
+4. **El arco emocional** — cómo conduce al espectador
+5. **Cómo aplicar esta estructura** a contenido de psicología emocional femenina
+Sé específica y accionable.`;
+  } else {
+    instruccion = `Basándote en la estructura de este guion exitoso, genera 3 VERSIONES diferentes de contenido para la psicóloga, cada una para un pilar distinto:
+- Versión 1: Acompañamiento emocional
+- Versión 2: Relaciones amorosas  
+- Versión 3: Límites y autoestima
+
+Para cada versión, entrega el guion completo adaptado con el tono de la marca.`;
+  }
+
+  const prompt = `${BRAND_CONTEXT}
+
+GUION ORIGINAL QUE TUVO RESULTADOS:
+"${input}"
+
+TAREA: ${instruccion}`;
+
+  try {
+    const result = await callOpenAI([{ role: 'user', content: prompt }]);
+    if (!result) { btn.innerHTML = '◈ Procesar con IA'; btn.disabled = false; return; }
+
+    lastAnalyzedResult = result;
+    resultBox.innerHTML = formatResult(result);
+    resultBox.style.display = 'block';
+    document.getElementById('btn-guardar-analizado').style.display = 'block';
+    showToast('Guion procesado ◈');
+  } catch(e) {
+    showToast('Error: ' + e.message);
+  }
+
+  btn.innerHTML = '◈ Procesar con IA';
+  btn.disabled = false;
+}
+
+function guardarAnalizado() {
+  savedIdeas.push({
+    titulo: '◈ Análisis: ' + document.getElementById('analizar-input').value.substring(0, 50) + '...',
+    nicho: 'análisis',
+    tipo: currentAccion,
+    fecha: new Date().toLocaleDateString('es'),
+    contenido: lastAnalyzedResult
+  });
+  localStorage.setItem('psi_saved_ideas', JSON.stringify(savedIdeas));
+  updateSavedCount();
+  showToast('Resultado guardado ♡');
+}
+
+// ═══════════════════════════════════════════════════
+// CONFIG API KEY
+// ═══════════════════════════════════════════════════
+
+function saveApiKey() {
+  const val = document.getElementById('api-key-input').value.trim();
+  if (!val.startsWith('sk-')) { showToast('La key debe empezar con sk-'); return; }
+  localStorage.setItem('openai_api_key', val);
+  updateKeyStatus();
+  showToast('✓ API key guardada');
+}
+
+function updateKeyStatus() {
+  const key = getApiKey();
+  const el = document.getElementById('key-status-text');
+  const input = document.getElementById('api-key-input');
+  if (key) {
+    el.innerHTML = '<span style="color:var(--salvia)">✓ Key configurada · IA activada</span>';
+    input.value = key.substring(0, 7) + '••••••••••••••••';
+  } else {
+    el.textContent = 'Sin key configurada · Funciones de IA desactivadas';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+
+function formatResult(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '</p><p style="margin-top:10px;">')
+    .replace(/\n/g, '<br>')
+    .replace(/^/, '<p>')
+    .replace(/$/, '</p>');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderIdeas();
+  updateSavedCount();
+  updateKeyStatus();
+});
+</script>
+</body>
+</html>
+```
